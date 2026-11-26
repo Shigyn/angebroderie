@@ -16,6 +16,7 @@
     { support: 'Sac / tote bag', tech: 'DTF', img: 'photo-1764069414760-8dcdd047b445', texte: 'Le DTF tient bien sur la toile des sacs et des tote bags, avec des détails fins et des couleurs franches.', points: ['Toile et coton épais', 'Détails fins', 'Parfait pour les événements'] }
   ];
   var zone = $('[data-supports]');
+  if (zone) {
   zone.innerHTML = S.map(function (s, i) { return '<button type="button" role="tab" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + s.support + '</button>'; }).join('');
   function montrer(i) {
     var s = S[i];
@@ -31,10 +32,11 @@
   }
   zone.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) montrer(+b.getAttribute('data-i')); });
   montrer(0);
+  }
 
   // Devis : ouvre la messagerie avec la demande remplie.
   var form = $('[data-formulaire]'), note = $('[data-note]');
-  form.addEventListener('submit', function (e) {
+  if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var nom = form.nom.value.trim(), projet = form.projet.value.trim();
     $$('.champ', form).forEach(function (c) { c.classList.remove('erreur'); });
